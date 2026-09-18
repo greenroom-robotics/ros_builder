@@ -1,6 +1,6 @@
 # ROS Builder
 
-![image](docs/static/ros_builder.png)
+![image](docs/static/ros_builder.webp)
 
 This builds a base ROS 2 docker image used for building Greenroom packages.
 

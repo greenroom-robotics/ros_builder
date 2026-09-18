@@ -123,9 +123,8 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     # install yarn and pyright
     && apt-get install -y nodejs \
     && npm install --global yarn pyright \
-    # Install Greenroom's rosdep fork which allows installation from URLs, version pinning and downgrades
+    # Remove old rosdep and install Greenroom fork of bloom and rosdep
     && apt-get remove python3-rosdep -y \
-    # Install Greenroom fork of bloom
     && pip install pre-commit lark-parser \
         https://github.com/Greenroom-Robotics/bloom/archive/refs/heads/gr.zip \
         https://github.com/Greenroom-Robotics/rosdep/archive/refs/heads/greenroom.zip \
