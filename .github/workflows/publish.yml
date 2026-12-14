@@ -15,6 +15,9 @@ jobs:
 
     name: Release - ${{ matrix.job.arch }}
     runs-on: ${{ matrix.job.runner }}
+    permissions:
+      contents: write
+      packages: write
 
     outputs:
       published: ${{ steps.release.outputs.published }}
@@ -28,7 +31,7 @@ jobs:
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
-          password: ${{ secrets.API_TOKEN_GITHUB }}
+          password: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/checkout@v4
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -37,8 +40,7 @@ jobs:
       - name: Release
         id: release
         env:
-          API_TOKEN_GITHUB: ${{ secrets.API_TOKEN_GITHUB }}
-          GITHUB_TOKEN: ${{ secrets.API_TOKEN_GITHUB }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USER: ${{ github.actor }}
         run: yarn run semantic-release --extends ./release.config.${{ matrix.job.arch }}.js --tag-format='${version}-${{ matrix.job.arch }}'
 
@@ -46,6 +48,8 @@ jobs:
     name: Create Multi-Arch Manifest
     runs-on: 2vcpu-ubuntu-2404
     needs: release
+    permissions:
+      packages: write
 
     steps:
       - name: Login to GitHub Container Registry
@@ -53,7 +57,7 @@ jobs:
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
-          password: ${{ secrets.API_TOKEN_GITHUB }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Create Manifest
         shell: bash
